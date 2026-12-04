@@ -424,11 +424,11 @@ Methods:
 Types:
 
 ```python
-from knockapi.types import AudienceMember, AudienceMemberRequest, AudienceListMembersResponse
+from knockapi.types import AudienceMember, AudienceMemberRequest
 ```
 
 Methods:
 
 - <code title="post /v1/audiences/{key}/members">client.audiences.<a href="./src/knockapi/resources/audiences.py">add_members</a>(key, \*\*<a href="src/knockapi/types/audience_add_members_params.py">params</a>) -> None</code>
-- <code title="get /v1/audiences/{key}/members">client.audiences.<a href="./src/knockapi/resources/audiences.py">list_members</a>(key) -> <a href="./src/knockapi/types/audience_list_members_response.py">AudienceListMembersResponse</a></code>
+- <code title="get /v1/audiences/{key}/members">client.audiences.<a href="./src/knockapi/resources/audiences.py">list_members</a>(key, \*\*<a href="src/knockapi/types/audience_list_members_params.py">params</a>) -> <a href="./src/knockapi/types/audience_member.py">SyncEntriesCursor[AudienceMember]</a></code>
 - <code title="delete /v1/audiences/{key}/members">client.audiences.<a href="./src/knockapi/resources/audiences.py">remove_members</a>(key, \*\*<a href="src/knockapi/types/audience_remove_members_params.py">params</a>) -> None</code>

@@ -6,7 +6,7 @@ from typing import Iterable
 
 import httpx
 
-from ..types import audience_add_members_params, audience_remove_members_params
+from ..types import audience_add_members_params, audience_list_members_params, audience_remove_members_params
 from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
@@ -17,9 +17,10 @@ from .._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from .._base_client import make_request_options
+from ..pagination import SyncEntriesCursor, AsyncEntriesCursor
+from .._base_client import AsyncPaginator, make_request_options
+from ..types.audience_member import AudienceMember
 from ..types.audience_member_request_param import AudienceMemberRequestParam
-from ..types.audience_list_members_response import AudienceListMembersResponse
 
 __all__ = ["AudiencesResource", "AsyncAudiencesResource"]
 
@@ -101,17 +102,32 @@ class AudiencesResource(SyncAPIResource):
         self,
         key: str,
         *,
+        after: str | Omit = omit,
+        before: str | Omit = omit,
+        page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AudienceListMembersResponse:
+    ) -> SyncEntriesCursor[AudienceMember]:
         """
         Returns a paginated list of members for the specified audience.
 
+        Static audiences list members by the time they were added, newest first.
+
+        Dynamic audiences list their current members ordered by user ID. They support
+        only forward pagination with `after` and return a `null` `total_count`.
+
         Args:
+          after: The cursor to fetch entries after.
+
+          before: The cursor to fetch entries before. Static audiences only.
+
+          page_size: The number of members per page (defaults to 25). Static audiences return at most
+              25 members per page, and dynamic audiences return at most 50.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -122,12 +138,24 @@ class AudiencesResource(SyncAPIResource):
         """
         if not key:
             raise ValueError(f"Expected a non-empty value for `key` but received {key!r}")
-        return self._get(
+        return self._get_api_list(
             path_template("/v1/audiences/{key}/members", key=key),
+            page=SyncEntriesCursor[AudienceMember],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "after": after,
+                        "before": before,
+                        "page_size": page_size,
+                    },
+                    audience_list_members_params.AudienceListMembersParams,
+                ),
             ),
-            cast_to=AudienceListMembersResponse,
+            model=AudienceMember,
         )
 
     def remove_members(
@@ -252,21 +280,36 @@ class AsyncAudiencesResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
-    async def list_members(
+    def list_members(
         self,
         key: str,
         *,
+        after: str | Omit = omit,
+        before: str | Omit = omit,
+        page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AudienceListMembersResponse:
+    ) -> AsyncPaginator[AudienceMember, AsyncEntriesCursor[AudienceMember]]:
         """
         Returns a paginated list of members for the specified audience.
 
+        Static audiences list members by the time they were added, newest first.
+
+        Dynamic audiences list their current members ordered by user ID. They support
+        only forward pagination with `after` and return a `null` `total_count`.
+
         Args:
+          after: The cursor to fetch entries after.
+
+          before: The cursor to fetch entries before. Static audiences only.
+
+          page_size: The number of members per page (defaults to 25). Static audiences return at most
+              25 members per page, and dynamic audiences return at most 50.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -277,12 +320,24 @@ class AsyncAudiencesResource(AsyncAPIResource):
         """
         if not key:
             raise ValueError(f"Expected a non-empty value for `key` but received {key!r}")
-        return await self._get(
+        return self._get_api_list(
             path_template("/v1/audiences/{key}/members", key=key),
+            page=AsyncEntriesCursor[AudienceMember],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "after": after,
+                        "before": before,
+                        "page_size": page_size,
+                    },
+                    audience_list_members_params.AudienceListMembersParams,
+                ),
             ),
-            cast_to=AudienceListMembersResponse,
+            model=AudienceMember,
         )
 
     async def remove_members(

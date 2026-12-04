@@ -9,8 +9,11 @@ import pytest
 
 from knockapi import Knock, AsyncKnock
 from tests.utils import assert_matches_type
-from knockapi.types import AudienceListMembersResponse
+from knockapi.types import (
+    AudienceMember,
+)
 from knockapi._utils import parse_datetime
+from knockapi.pagination import SyncEntriesCursor, AsyncEntriesCursor
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -274,31 +277,41 @@ class TestAudiences:
     @parametrize
     def test_method_list_members(self, client: Knock) -> None:
         audience = client.audiences.list_members(
-            "key",
+            key="key",
         )
-        assert_matches_type(AudienceListMembersResponse, audience, path=["response"])
+        assert_matches_type(SyncEntriesCursor[AudienceMember], audience, path=["response"])
+
+    @parametrize
+    def test_method_list_members_with_all_params(self, client: Knock) -> None:
+        audience = client.audiences.list_members(
+            key="key",
+            after="after",
+            before="before",
+            page_size=0,
+        )
+        assert_matches_type(SyncEntriesCursor[AudienceMember], audience, path=["response"])
 
     @parametrize
     def test_raw_response_list_members(self, client: Knock) -> None:
         response = client.audiences.with_raw_response.list_members(
-            "key",
+            key="key",
         )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         audience = response.parse()
-        assert_matches_type(AudienceListMembersResponse, audience, path=["response"])
+        assert_matches_type(SyncEntriesCursor[AudienceMember], audience, path=["response"])
 
     @parametrize
     def test_streaming_response_list_members(self, client: Knock) -> None:
         with client.audiences.with_streaming_response.list_members(
-            "key",
+            key="key",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             audience = response.parse()
-            assert_matches_type(AudienceListMembersResponse, audience, path=["response"])
+            assert_matches_type(SyncEntriesCursor[AudienceMember], audience, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -306,7 +319,7 @@ class TestAudiences:
     def test_path_params_list_members(self, client: Knock) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `key` but received ''"):
             client.audiences.with_raw_response.list_members(
-                "",
+                key="",
             )
 
     @parametrize
@@ -613,31 +626,41 @@ class TestAsyncAudiences:
     @parametrize
     async def test_method_list_members(self, async_client: AsyncKnock) -> None:
         audience = await async_client.audiences.list_members(
-            "key",
+            key="key",
         )
-        assert_matches_type(AudienceListMembersResponse, audience, path=["response"])
+        assert_matches_type(AsyncEntriesCursor[AudienceMember], audience, path=["response"])
+
+    @parametrize
+    async def test_method_list_members_with_all_params(self, async_client: AsyncKnock) -> None:
+        audience = await async_client.audiences.list_members(
+            key="key",
+            after="after",
+            before="before",
+            page_size=0,
+        )
+        assert_matches_type(AsyncEntriesCursor[AudienceMember], audience, path=["response"])
 
     @parametrize
     async def test_raw_response_list_members(self, async_client: AsyncKnock) -> None:
         response = await async_client.audiences.with_raw_response.list_members(
-            "key",
+            key="key",
         )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         audience = await response.parse()
-        assert_matches_type(AudienceListMembersResponse, audience, path=["response"])
+        assert_matches_type(AsyncEntriesCursor[AudienceMember], audience, path=["response"])
 
     @parametrize
     async def test_streaming_response_list_members(self, async_client: AsyncKnock) -> None:
         async with async_client.audiences.with_streaming_response.list_members(
-            "key",
+            key="key",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             audience = await response.parse()
-            assert_matches_type(AudienceListMembersResponse, audience, path=["response"])
+            assert_matches_type(AsyncEntriesCursor[AudienceMember], audience, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -645,7 +668,7 @@ class TestAsyncAudiences:
     async def test_path_params_list_members(self, async_client: AsyncKnock) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `key` but received ''"):
             await async_client.audiences.with_raw_response.list_members(
-                "",
+                key="",
             )
 
     @parametrize

@@ -17,10 +17,9 @@ from .._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
-from ..pagination import SyncEntriesCursor, AsyncEntriesCursor
-from .._base_client import AsyncPaginator, make_request_options
-from ..types.audience_member import AudienceMember
+from .._base_client import make_request_options
 from ..types.audience_member_request_param import AudienceMemberRequestParam
+from ..types.audience_list_members_response import AudienceListMembersResponse
 
 __all__ = ["AudiencesResource", "AsyncAudiencesResource"]
 
@@ -111,22 +110,23 @@ class AudiencesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncEntriesCursor[AudienceMember]:
+    ) -> AudienceListMembersResponse:
         """
         Returns a paginated list of members for the specified audience.
 
         Static audiences list members by the time they were added, newest first.
 
-        Dynamic audiences list their current members ordered by user ID. They support
-        only forward pagination with `after` and return a `null` `total_count`.
+        Dynamic audiences list their current members ordered by user ID and return a
+        `null` `total_count`.
 
         Args:
           after: The cursor to fetch entries after.
 
-          before: The cursor to fetch entries before. Static audiences only.
+          before: The cursor to fetch entries before.
 
           page_size: The number of members per page (defaults to 25). Static audiences return at most
-              25 members per page, and dynamic audiences return at most 50.
+              25 members per page, and dynamic audiences return at most 50. A larger value
+              returns the maximum.
 
           extra_headers: Send extra headers
 
@@ -138,9 +138,8 @@ class AudiencesResource(SyncAPIResource):
         """
         if not key:
             raise ValueError(f"Expected a non-empty value for `key` but received {key!r}")
-        return self._get_api_list(
+        return self._get(
             path_template("/v1/audiences/{key}/members", key=key),
-            page=SyncEntriesCursor[AudienceMember],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -155,7 +154,7 @@ class AudiencesResource(SyncAPIResource):
                     audience_list_members_params.AudienceListMembersParams,
                 ),
             ),
-            model=AudienceMember,
+            cast_to=AudienceListMembersResponse,
         )
 
     def remove_members(
@@ -280,7 +279,7 @@ class AsyncAudiencesResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
-    def list_members(
+    async def list_members(
         self,
         key: str,
         *,
@@ -293,22 +292,23 @@ class AsyncAudiencesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[AudienceMember, AsyncEntriesCursor[AudienceMember]]:
+    ) -> AudienceListMembersResponse:
         """
         Returns a paginated list of members for the specified audience.
 
         Static audiences list members by the time they were added, newest first.
 
-        Dynamic audiences list their current members ordered by user ID. They support
-        only forward pagination with `after` and return a `null` `total_count`.
+        Dynamic audiences list their current members ordered by user ID and return a
+        `null` `total_count`.
 
         Args:
           after: The cursor to fetch entries after.
 
-          before: The cursor to fetch entries before. Static audiences only.
+          before: The cursor to fetch entries before.
 
           page_size: The number of members per page (defaults to 25). Static audiences return at most
-              25 members per page, and dynamic audiences return at most 50.
+              25 members per page, and dynamic audiences return at most 50. A larger value
+              returns the maximum.
 
           extra_headers: Send extra headers
 
@@ -320,15 +320,14 @@ class AsyncAudiencesResource(AsyncAPIResource):
         """
         if not key:
             raise ValueError(f"Expected a non-empty value for `key` but received {key!r}")
-        return self._get_api_list(
+        return await self._get(
             path_template("/v1/audiences/{key}/members", key=key),
-            page=AsyncEntriesCursor[AudienceMember],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
+                query=await async_maybe_transform(
                     {
                         "after": after,
                         "before": before,
@@ -337,7 +336,7 @@ class AsyncAudiencesResource(AsyncAPIResource):
                     audience_list_members_params.AudienceListMembersParams,
                 ),
             ),
-            model=AudienceMember,
+            cast_to=AudienceListMembersResponse,
         )
 
     async def remove_members(

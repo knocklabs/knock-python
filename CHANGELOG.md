@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.35.0](https://github.com/knocklabs/knock-python/compare/v1.34.0...v1.35.0) (2026-12-08)
+
+
+### Features
+
+* update api spec to v0.1.1867 ([1cdb76a](https://github.com/knocklabs/knock-python/commit/1cdb76a6970dca2e1a1851844da6676e2b56d45a))
+
 ## [1.34.0](https://github.com/knocklabs/knock-python/compare/v1.33.0...v1.34.0) (2026-12-04)
 
 

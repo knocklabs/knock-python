@@ -12,11 +12,12 @@ class AudienceListMembersParams(TypedDict, total=False):
     """The cursor to fetch entries after."""
 
     before: str
-    """The cursor to fetch entries before."""
+    """The cursor to fetch entries before. Static audiences only."""
 
     page_size: int
     """The number of members per page (defaults to 25).
 
     Static audiences return at most 25 members per page, and dynamic audiences
-    return at most 50. A larger value returns the maximum.
+    return at most 1,000. A larger value returns the maximum. For dynamic audiences,
+    set `page_size` up to 1,000 to list many members.
     """

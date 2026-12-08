@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.34.0](https://github.com/knocklabs/knock-python/compare/v1.33.0...v1.34.0) (2026-12-04)
+
+
+### Features
+
+* Add cursor paging and page size when listing audience members (v0.1.1862) ([e8a5c01](https://github.com/knocklabs/knock-python/commit/e8a5c01d2ed31084faad0992ca969339e74ebef6))
+* Filter and read workflow recipient runs with the new exited status (v0.1.1835) ([d2cc8f3](https://github.com/knocklabs/knock-python/commit/d2cc8f3afdbb572ce532ce6740ddd9aac833aac3))
+
+
+### Bug Fixes
+
+* List members response page info reshaped, breaking existing parsers (v0.1.1864) ([6cd0ebc](https://github.com/knocklabs/knock-python/commit/6cd0ebcaf0a292cc9405db40edfbf9bf96037042))
+
 ## [1.33.0](https://github.com/knocklabs/knock-python/compare/v1.32.0...v1.33.0) (2026-10-20)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.36.0](https://github.com/knocklabs/knock-python/compare/v1.35.0...v1.36.0) (2026-12-18)
+
+
+### Features
+
+* Bulk set preferences now accepts a persistence strategy, merge or replace (v0.1.1872) ([0c4a341](https://github.com/knocklabs/knock-python/commit/0c4a341ecf360a1a95f3ccb7f1de813173b0fa89))
+
 ## [1.35.0](https://github.com/knocklabs/knock-python/compare/v1.34.0...v1.35.0) (2026-12-15)
 
 

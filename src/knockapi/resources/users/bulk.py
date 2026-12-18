@@ -150,13 +150,15 @@ class BulkResource(SyncAPIResource):
 
         The preference
         set `:id` can be either `default` or a `tenant.id`. Learn more
-        about [per-tenant preferences](/preferences/tenant-preferences). Note that this
-        is a destructive operation and will replace any existing users' preferences with
-        the preferences sent.
+        about [per-tenant preferences](/preferences/tenant-preferences). By default,
+        this replaces each user's specified preference set. Set
+        `__persistence_strategy__` to `merge` inside `preferences` to update only the
+        supplied preferences.
 
         Args:
-          preferences: A preference set to apply in a bulk operation. Always replaces existing
-              preferences for the specified set.
+          preferences: A preference set to apply in a bulk operation. Replaces the specified set by
+              default. Set `__persistence_strategy__` to `merge` to preserve unspecified
+              preferences.
 
           user_ids: A list of user IDs.
 
@@ -316,13 +318,15 @@ class AsyncBulkResource(AsyncAPIResource):
 
         The preference
         set `:id` can be either `default` or a `tenant.id`. Learn more
-        about [per-tenant preferences](/preferences/tenant-preferences). Note that this
-        is a destructive operation and will replace any existing users' preferences with
-        the preferences sent.
+        about [per-tenant preferences](/preferences/tenant-preferences). By default,
+        this replaces each user's specified preference set. Set
+        `__persistence_strategy__` to `merge` inside `preferences` to update only the
+        supplied preferences.
 
         Args:
-          preferences: A preference set to apply in a bulk operation. Always replaces existing
-              preferences for the specified set.
+          preferences: A preference set to apply in a bulk operation. Replaces the specified set by
+              default. Set `__persistence_strategy__` to `merge` to preserve unspecified
+              preferences.
 
           user_ids: A list of user IDs.
 

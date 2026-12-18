@@ -92,6 +92,7 @@ class TestBulk:
         bulk = client.users.bulk.set_preferences(
             preferences={
                 "id": "default",
+                "_persistence_strategy": "merge",
                 "categories": {
                     "marketing": False,
                     "transactional": {
@@ -386,6 +387,7 @@ class TestAsyncBulk:
         bulk = await async_client.users.bulk.set_preferences(
             preferences={
                 "id": "default",
+                "_persistence_strategy": "merge",
                 "categories": {
                     "marketing": False,
                     "transactional": {

@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from typing import Dict, Union, Iterable, Optional
-from typing_extensions import Required, TypeAlias, TypedDict
+from typing_extensions import Literal, Required, Annotated, TypeAlias, TypedDict
 
 from ..._types import SequenceNotStr
+from ..._utils import PropertyInfo
 from ..shared_params.condition import Condition
 from ..recipients.preference_set_channel_types_param import PreferenceSetChannelTypesParam
 from ..recipients.preference_set_channel_setting_param import PreferenceSetChannelSettingParam
@@ -29,7 +30,8 @@ class BulkSetPreferencesParams(TypedDict, total=False):
     preferences: Required[Preferences]
     """A preference set to apply in a bulk operation.
 
-    Always replaces existing preferences for the specified set.
+    Replaces the specified set by default. Set `__persistence_strategy__` to `merge`
+    to preserve unspecified preferences.
     """
 
     user_ids: Required[SequenceNotStr[str]]
@@ -88,11 +90,18 @@ PreferencesWorkflows: TypeAlias = Union[bool, PreferencesWorkflowsPreferenceSetW
 class Preferences(TypedDict, total=False):
     """A preference set to apply in a bulk operation.
 
-    Always replaces existing preferences for the specified set.
+    Replaces the specified set by default. Set `__persistence_strategy__` to `merge` to preserve unspecified preferences.
     """
 
     id: str
     """Identifier for the preference set to update. Can be `default` or a tenant ID."""
+
+    _persistence_strategy: Annotated[Literal["merge", "replace"], PropertyInfo(alias="__persistence_strategy__")]
+    """Controls how the preference set is persisted.
+
+    'replace' will completely replace the preference set, 'merge' will merge with
+    existing preferences.
+    """
 
     categories: Optional[Dict[str, PreferencesCategories]]
     """
